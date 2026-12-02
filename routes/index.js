@@ -9,9 +9,15 @@ router.get('/', function (req, res, next) {
     next(error);
   }
 });
-/* Get menu page*/
+
+/* Get menu page. */
 router.get('/menu', function (req, res) {
   res.render('menu', { title: 'Menu | Downtown Donuts' });
+});
+
+/* Get about page. */
+router.get('/about', function (req, res) {
+  res.render('about', { title: 'About Us | Downtown Donuts' });
 });
 
 router.post('/create', function (req, res, next) {
