@@ -49,7 +49,12 @@ router.post('/comments', function (req, res) {
       return res.status(500).send('We couldn’t save your comment. Please try again.');
     }
 
+    if (req.get('Accept') === 'application/json') {
+      return res.status(201).json({ message: 'Comment posted.' });
+    }
+
     res.redirect(303, '/comments');
+    
   });
 });
 
