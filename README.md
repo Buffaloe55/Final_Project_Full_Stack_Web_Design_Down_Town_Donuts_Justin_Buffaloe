@@ -11,6 +11,85 @@ be graded, and you will receive a zero. The TA will not guess how to set up,
 configure, and run your project.
 
 
+## Setup Instructions
+
+Downtown Donuts uses Node.js, Express, and MariaDB. Follow these steps from the repository’s main folder in a GitHub Codespace.
+
+### 1. Open the project in Codespaces
+
+Open this repository on GitHub, select **Code → Codespaces**, and create a Codespace on the `master` branch. Once it opens, use the terminal at the bottom of the editor.
+
+### 2. Install and start MariaDB
+
+Run the database installer once per new Codespace:
+
+```bash
+bash ./setup_scripts/install_db.sh
+```
+
+When the installer asks for the current root password on a fresh installation, press **Enter**. Then use the following answers for the course setup:
+
+| Installer prompt | Answer |
+| --- | --- |
+| Switch to unix_socket authentication? | `n` |
+| Change the root password? | `Y` |
+| New password | `12345` |
+| Re-enter new password | `12345` |
+| Remove anonymous users? | `Y` |
+| Disallow root login remotely? | `Y` |
+| Remove test database and access to it? | `Y` |
+| Reload privilege tables now? | `Y` |
+
+Check that MariaDB is running:
+
+```bash
+sudo service mariadb status
+```
+
+The output should include the server version and uptime.
+
+### 3. Create the database tables
+
+Run these commands one at a time. Enter the course database password, `12345`, when prompted.
+
+```bash
+sudo mysql -u root -p < ./setup_scripts/create_demo_table.sql
+sudo mysql -u root -p < ./setup_scripts/create_comments_table.sql
+```
+
+The first script sets up the starter project’s demo table. The second creates the `comments` table used by Downtown Donuts. To verify the comments table, run:
+
+```bash
+sudo mysql -u root -p cs208demo -e "DESCRIBE comments;"
+```
+
+You should see four fields: `id`, `name`, `comment_text`, and `created_at`.
+
+### 4. Install dependencies and run the website
+
+Run these commands one at a time:
+
+```bash
+npm install
+npm start
+```
+
+When the terminal says `Listening on port 3000`, click **Open in Browser**. You can also open the **Ports** tab in Codespaces and click the globe icon beside port `3000`. Leave the terminal running while you use the website.
+
+To check that the site and database work together, open **Customer Comments**, enter a name and a short comment, and click **Post comment**. Refresh the page. Your comment should still appear under **Recent comments** with its timestamp.
+
+### Returning to an existing Codespace
+
+After reopening your Codespace, start MariaDB and launch the app:
+
+```bash
+sudo service mariadb start
+npm start
+```
+
+If you see `ECONNREFUSED` on port `3306`, check that MariaDB is running. If the web app was already running when you started MariaDB, type `rs` in the terminal running `npm start` and press **Enter** to reconnect.
+
+
 I tested a lost connection by switching Chrome to Offline before submitting a comment. The page kept my name and comment, showed a connection message, and enabled the Post comment button again. After I restored the connection, I could submit the same draft successfully.
 
 ## Citations
