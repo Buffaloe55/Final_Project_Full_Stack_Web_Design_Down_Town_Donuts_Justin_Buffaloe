@@ -244,3 +244,25 @@ main {
   outline: 2px solid var(--dark-green);
   outline-offset: 3px;
 }
+
+.site-footer {
+  margin-top: 2rem;
+  padding: 1.5rem 1rem;
+  border-top: 3px solid var(--saffron);
+  background-color: var(--dark-green);
+  color: var(--seasalt);
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0 0 0.35rem;
+}
+
+.site-footer a {
+  color: inherit;
+}
+
+.site-footer a:focus-visible {
+  outline: 2px solid var(--saffron);
+  outline-offset: 3px;
+}
