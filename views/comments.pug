@@ -15,3 +15,16 @@ block content
         textarea#comment(name='comment', rows='4', maxlength='500', required)
 
       button(type='submit') Post comment
+
+    section
+      h2 Recent comments
+      if loadError
+        p(role='alert')= loadError
+      else if comments.length === 0
+        p Be the first to leave a comment!
+      else
+        each entry in comments
+          article
+            h3= entry.name
+            p= entry.comment_text
+            time(datetime=entry.created_at.toISOString())= entry.created_at.toLocaleString('en-US', { timeZone: 'America/Boise', timeZoneName: 'short' })

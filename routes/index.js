@@ -20,10 +20,31 @@ router.get('/about', function (req, res) {
   res.render('about', { title: 'About Us | Downtown Donuts' });
 });
 
-/* Get comments page. */
+/* Get comments page. Load the ten most recent customer comments, newest first. */
 router.get('/comments', function (req, res) {
-  res.render('comments', { title: 'Customer Comments | Downtown Donuts' });
+  const sql = `
+    SELECT name, comment_text, created_at
+    FROM comments
+    ORDER BY created_at DESC, id DESC
+    LIMIT 10
+  `;
+
+  req.db.query(sql, function (err, comments) {
+    if (err) {
+      console.error('Error loading comments:', err);
+      return res.status(500).render('comments', {
+        title: 'Customer Comments | Downtown Donuts',
+        loadError: 'We couldn’t load the comments. Please try again in a moment.'
+      });
+    }
+
+    res.render('comments', {
+      title: 'Customer Comments | Downtown Donuts',
+      comments: comments
+    });
+  });
 });
+
 /* Validate the submitted name and comment, then save the comment to the database. */
 router.post('/comments', function (req, res) {
   const { name, comment } = req.body || {};
