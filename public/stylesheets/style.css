@@ -172,3 +172,30 @@ main {
 .coffee-menu thead {
   border-bottom: 2px solid var(--saffron);
 }
+
+.signature-donuts dt {
+  color: var(--dark-green);
+  font-size: 1.25rem;
+}
+
+.signature-donuts dd {
+  margin: 0.2rem 0 0;
+}
+
+.signature-donuts dd + dt {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(16, 41, 29, 0.25);
+}
+
+.menu-page > section + section {
+  margin-top: 2.5rem;
+}
+
+.menu-page > section > h2 {
+  margin-bottom: 1rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 2px solid var(--saffron);
+  color: var(--dark-green);
+  font-size: 1.75rem;
+}
