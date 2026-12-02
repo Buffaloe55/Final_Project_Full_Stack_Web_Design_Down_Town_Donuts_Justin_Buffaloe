@@ -145,3 +145,30 @@ main {
   outline: 3px solid var(--dark-green);
   outline-offset: 3px;
 }
+
+.coffee-menu {
+  width: 100%;
+  max-width: 40rem;
+  border-collapse: collapse;
+}
+
+.coffee-menu caption {
+  padding-bottom: 0.5rem;
+  text-align: left;
+}
+
+.coffee-menu th,
+.coffee-menu td {
+  padding: 0.5rem 0.25rem;
+  text-align: right;
+  font-weight: 400;
+}
+
+.coffee-menu th:first-child {
+  padding-left: 0;
+  text-align: left;
+}
+
+.coffee-menu thead {
+  border-bottom: 2px solid var(--saffron);
+}
