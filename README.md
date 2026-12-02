@@ -117,3 +117,5 @@ README design decisions: the subtle green lines separate individual donuts, whil
 2. I added a “View our menu” link near the top of the homepage and put the ordering links on the menu page. This gives customers a path from browsing the shop to choosing an item and placing an order.
 
 3. I placed a live character counter below each comment field. Visitors can see how much room they have left before they submit. I tested this by pasting text over the limit and checking that the counter updated when I pressed Backspace.
+
+ I split the menu into three categories because the original page took too much scrolling. Customers can jump straight to drinks or breakfast and still reach ordering and catering from any category.
