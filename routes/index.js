@@ -24,6 +24,39 @@ router.get('/about', function (req, res) {
 router.get('/comments', function (req, res) {
   res.render('comments', { title: 'Customer Comments | Downtown Donuts' });
 });
+/* Validate the submitted name and comment, then save the comment to the database. */
+router.post('/comments', function (req, res) {
+  const { name, comment } = req.body || {};
+
+  if (typeof name !== 'string' || typeof comment !== 'string') {
+    return res.status(400).send('Please enter your name and a comment.');
+  }
+
+  const cleanName = name.trim();
+  const cleanComment = comment.trim();
+
+  if (!cleanName || !cleanComment) {
+    return res.status(400).send('Please enter your name and a comment.');
+  }
+
+  if (cleanName.length > 60 || cleanComment.length > 500) {
+    return res.status(400).send(
+      'Please keep your name within 60 characters and your comment within 500.'
+    );
+  }
+
+  const sql = 'INSERT INTO comments (name, comment_text) VALUES (?, ?)';
+  req.db.query(sql, [cleanName, cleanComment], function (err) {
+    if (err) {
+      console.error('Error saving comment:', err);
+      return res.status(500).send('We couldn’t save your comment. Please try again.');
+    }
+
+    res.redirect(303, '/comments');
+  });
+});
+
+
 
 router.post('/create', function (req, res, next) {
     const { task } = req.body;
