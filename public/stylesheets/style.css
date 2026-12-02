@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Italianno&family=Montserrat:wght@400&display=swap');
 
 :root {
   --dark-green: #10291d;
@@ -80,4 +80,68 @@ main {
   main {
     padding: 2rem;
   }
+}
+
+.header-bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-inline: 1rem;
+}
+
+.header-logo {
+  display: block;
+  height: 9rem;
+  width: auto;
+  padding-bottom: 3px;
+}
+
+.header-bar nav ul {
+  padding: 0;
+}
+
+@media (max-width: 40rem) {
+  .header-bar {
+    gap: 0.5rem;
+    padding-inline: 0.5rem;
+  }
+
+  .header-logo {
+    height: 7rem;
+  }
+}
+
+.shop-name {
+  margin: 0 0 0.5rem;
+  color: var(--dark-green);
+  font-family: "Italianno", cursive;
+  font-size: clamp(3rem, 8vw, 5rem);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.order-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.order-links a {
+  display: inline-block;
+  padding: 0.65rem 1.25rem;
+  border-radius: 0.5rem;
+  background-color: var(--dark-green);
+  color: var(--seasalt);
+  text-decoration: none;
+}
+
+.order-links a:hover {
+  text-decoration: underline;
+}
+
+.order-links a:focus-visible {
+  outline: 3px solid var(--dark-green);
+  outline-offset: 3px;
 }
