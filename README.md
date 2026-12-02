@@ -119,3 +119,7 @@ README design decisions: the subtle green lines separate individual donuts, whil
 3. I placed a live character counter below each comment field. Visitors can see how much room they have left before they submit. I tested this by pasting text over the limit and checking that the counter updated when I pressed Backspace.
 
  I split the menu into three categories because the original page took too much scrolling. Customers can jump straight to drinks or breakfast and still reach ordering and catering from any category.
+
+ ## Git History
+
+I started this project on December 1, 2026, and continued working on it on December 2 (Boise time). My Codespace recorded commit timestamps in UTC, seven hours ahead of Boise in December. That’s why some of my December 1 evening commits appear under December 2 when viewed in UTC.
