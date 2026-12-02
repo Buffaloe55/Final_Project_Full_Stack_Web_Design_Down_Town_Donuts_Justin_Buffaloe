@@ -1,0 +1,17 @@
+extends layout
+
+block content
+  main
+    h1 Customer Comments
+    p Tried one of our donuts? Tell us what you thought.
+
+    form(method='post', action='/comments')
+      p
+        label(for='name') Your name
+        input#name(type='text', name='name', maxlength='60', required)
+
+      p
+        label(for='comment') Your comment
+        textarea#comment(name='comment', rows='4', maxlength='500', required)
+
+      button(type='submit') Post comment

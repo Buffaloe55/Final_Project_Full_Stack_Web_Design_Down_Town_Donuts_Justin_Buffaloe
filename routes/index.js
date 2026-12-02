@@ -20,6 +20,11 @@ router.get('/about', function (req, res) {
   res.render('about', { title: 'About Us | Downtown Donuts' });
 });
 
+/* Get comments page. */
+router.get('/comments', function (req, res) {
+  res.render('comments', { title: 'Customer Comments | Downtown Donuts' });
+});
+
 router.post('/create', function (req, res, next) {
     const { task } = req.body;
     try {
