@@ -199,3 +199,48 @@ main {
   color: var(--dark-green);
   font-size: 1.75rem;
 }
+
+#comment-form {
+  max-width: 36rem;
+}
+
+#comment-form label,
+#comment-form small {
+  display: block;
+}
+
+#comment-form input,
+#comment-form textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.65rem;
+  border: 1px solid var(--dark-green);
+  border-radius: 0.35rem;
+  font: inherit;
+}
+
+#comment-form small {
+  margin-top: 0.25rem;
+  text-align: right;
+}
+
+#comment-form button {
+  padding: 0.65rem 1.25rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background-color: var(--dark-green);
+  color: var(--seasalt);
+  font: inherit;
+  cursor: pointer;
+}
+
+#comment-form button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+#comment-form :focus-visible {
+  outline: 2px solid var(--dark-green);
+  outline-offset: 3px;
+}

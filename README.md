@@ -107,3 +107,5 @@ I tested a lost connection by switching Chrome to Offline before submitting a co
 - **Rapid double-click:** When I clicked Post comment, the button immediately grayed out and displayed “Posting…”. That prevented a second click while the first submission was in progress.
 
 the pagination bug as an example. You had 12 comments in MariaDB, but Older comments was missing because Express reached the first GET /comments handler before the pagination handler.
+
+README design decisions: the subtle green lines separate individual donuts, while the saffron lines mark a new menu category.
