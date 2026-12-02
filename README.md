@@ -109,3 +109,11 @@ I tested a lost connection by switching Chrome to Offline before submitting a co
 the pagination bug as an example. You had 12 comments in MariaDB, but Older comments was missing because Express reached the first GET /comments handler before the pagination handler.
 
 README design decisions: the subtle green lines separate individual donuts, while the saffron lines mark a new menu category.
+
+## Design Decisions
+
+1. I used saffron lines under the menu categories and thinner green lines between individual donuts. When I first looked at the menu, the items blended together making it hard to read. The dividers made it easier to scan while keeping each donut’s name, price, and description together.
+
+2. I added a “View our menu” link near the top of the homepage and put the ordering links on the menu page. This gives customers a path from browsing the shop to choosing an item and placing an order.
+
+3. I placed a live character counter below each comment field. Visitors can see how much room they have left before they submit. I tested this by pasting text over the limit and checking that the counter updated when I pressed Backspace.
