@@ -21,27 +21,35 @@ router.get('/about', function (req, res) {
 });
 
 /* Get comments page. Load the ten most recent customer comments, newest first. */
-router.get('/comments', function (req, res) {
-  const sql = `
-    SELECT name, comment_text, created_at
-    FROM comments
-    ORDER BY created_at DESC, id DESC
-    LIMIT 10
-  `;
+/* Validate and save a customer comment. */
+router.post('/comments', function (req, res) {
+  const { name, comment } = req.body || {};
 
-  req.db.query(sql, function (err, comments) {
+  if (typeof name !== 'string' || typeof comment !== 'string') {
+    return res.status(400).send('Please enter your name and a comment.');
+  }
+
+  const cleanName = name.trim();
+  const cleanComment = comment.trim();
+
+  if (!cleanName || !cleanComment) {
+    return res.status(400).send('Please enter your name and a comment.');
+  }
+
+  if (cleanName.length > 60 || cleanComment.length > 500) {
+    return res.status(400).send(
+      'Please keep your name within 60 characters and your comment within 500.'
+    );
+  }
+
+  const sql = 'INSERT INTO comments (name, comment_text) VALUES (?, ?)';
+  req.db.query(sql, [cleanName, cleanComment], function (err) {
     if (err) {
-      console.error('Error loading comments:', err);
-      return res.status(500).render('comments', {
-        title: 'Customer Comments | Downtown Donuts',
-        loadError: 'We couldn’t load the comments. Please try again in a moment.'
-      });
+      console.error('Error saving comment:', err);
+      return res.status(500).send('We couldn’t save your comment. Please try again.');
     }
 
-    res.render('comments', {
-      title: 'Customer Comments | Downtown Donuts',
-      comments: comments
-    });
+    res.redirect(303, '/comments');
   });
 });
 
