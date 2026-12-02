@@ -45,39 +45,46 @@ router.get('/comments', function (req, res) {
   });
 });
 
-/* Validate the submitted name and comment, then save the comment to the database. */
-router.post('/comments', function (req, res) {
-  const { name, comment } = req.body || {};
+/* Display customer comments in pages of ten, newest first. */
+router.get('/comments', function (req, res) {
+  const page = Number(req.query.page || 1);
+  const pageSize = 10;
+  const offset = (page - 1) * pageSize;
 
-  if (typeof name !== 'string' || typeof comment !== 'string') {
-    return res.status(400).send('Please enter your name and a comment.');
+  if (!Number.isSafeInteger(page) || page < 1 || !Number.isSafeInteger(offset)) {
+    return res.redirect('/comments');
   }
 
-  const cleanName = name.trim();
-  const cleanComment = comment.trim();
+  const sql = `
+    SELECT name, comment_text, created_at
+    FROM comments
+    ORDER BY created_at DESC, id DESC
+    LIMIT ? OFFSET ?
+  `;
 
-  if (!cleanName || !cleanComment) {
-    return res.status(400).send('Please enter your name and a comment.');
-  }
+  req.db.query(sql, [pageSize + 1, offset], function (err, rows) {
+    const title = 'Customer Comments | Downtown Donuts';
 
-  if (cleanName.length > 60 || cleanComment.length > 500) {
-    return res.status(400).send(
-      'Please keep your name within 60 characters and your comment within 500.'
-    );
-  }
-
-  const sql = 'INSERT INTO comments (name, comment_text) VALUES (?, ?)';
-  req.db.query(sql, [cleanName, cleanComment], function (err) {
     if (err) {
-      console.error('Error saving comment:', err);
-      return res.status(500).send('We couldn’t save your comment. Please try again.');
+      console.error('Error loading comments:', err);
+      return res.status(500).render('comments', {
+        title,
+        loadError: 'We couldn’t load the comments. Please try again in a moment.'
+      });
     }
 
-    res.redirect(303, '/comments');
+    if (page > 1 && rows.length === 0) {
+      return res.redirect('/comments');
+    }
+
+    res.render('comments', {
+      title,
+      comments: rows.slice(0, pageSize),
+      page,
+      hasOlder: rows.length > pageSize
+    });
   });
 });
-
-
 
 router.post('/create', function (req, res, next) {
     const { task } = req.body;

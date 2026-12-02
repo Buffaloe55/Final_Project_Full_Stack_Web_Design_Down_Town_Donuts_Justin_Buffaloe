@@ -15,9 +15,10 @@ block content
         textarea#comment(name='comment', rows='4', maxlength='500', required)
 
       button(type='submit') Post comment
-      
+
     section
       h2 Recent comments
+
       if loadError
         p(role='alert')= loadError
       else if comments.length === 0
@@ -28,3 +29,11 @@ block content
             h3= entry.name
             p= entry.comment_text
             time(datetime=entry.created_at.toISOString())= entry.created_at.toLocaleString('en-US', { timeZone: 'America/Boise', timeZoneName: 'short' })
+
+      if !loadError && (page > 1 || hasOlder)
+        nav(aria-label='Comment pages')
+          p Page #{page}
+          if page > 1
+            a(href='/comments?page=' + (page - 1)) Newer comments
+          if hasOlder
+            a(href='/comments?page=' + (page + 1)) Older comments
