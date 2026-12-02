@@ -8,11 +8,13 @@ block content
     form#comment-form(method='post', action='/comments')
       p
         label(for='name') Your name
-        input#name(type='text', name='name', maxlength='60', required)
+        input#name(type='text', name='name', maxlength='60', aria-describedby='name-count', required)
+        small#name-count 0 / 60 characters
 
       p
         label(for='comment') Your comment
-        textarea#comment(name='comment', rows='4', maxlength='500', required)
+        textarea#comment(name='comment', rows='4', maxlength='500', aria-describedby='comment-count', required)
+        small#comment-count 0 / 500 characters
 
       button(type='submit') Post comment
 

@@ -39,3 +39,19 @@ window.addEventListener('pageshow', function () {
   postButton.disabled = false;
   postButton.textContent = 'Post comment';
 });
+
+// Show how many characters are in a field as the visitor types or pastes.
+function updateCharacterCount(field, counter) {
+  counter.textContent = `${field.value.length} / ${field.maxLength} characters`;
+}
+
+const nameCounter = document.getElementById('name-count');
+const commentCounter = document.getElementById('comment-count');
+
+function updateCounters() {
+  updateCharacterCount(nameInput, nameCounter);
+  updateCharacterCount(commentInput, commentCounter);
+}
+
+commentForm.addEventListener('input', updateCounters);
+window.addEventListener('pageshow', updateCounters);
