@@ -266,3 +266,35 @@ main {
   outline: 2px solid var(--saffron);
   outline-offset: 3px;
 }
+
+.menu-categories ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.menu-categories a {
+  display: block;
+  padding: 0.6rem 0.9rem;
+  border-bottom: 3px solid transparent;
+  color: var(--dark-green);
+  text-decoration: none;
+}
+
+.menu-categories a[aria-current="page"] {
+  background-color: var(--dark-green);
+  border-bottom-color: var(--saffron);
+  color: var(--seasalt);
+}
+
+.menu-categories a:hover {
+  text-decoration: underline;
+}
+
+.menu-categories a:focus-visible {
+  outline: 2px solid var(--dark-green);
+  outline-offset: 2px;
+}

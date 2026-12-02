@@ -4,132 +4,144 @@ block content
   main.menu-page
     h1 Our Menu
 
-    section
-      h2 Signature Donuts
-      p Handcrafted fresh every morning
-
-      dl.signature-donuts
-        dt Classic Glazed — $2.50
-        dd Our legendary original – light, fluffy, and perfectly glazed
-
-        dt Maple Bacon Bar — $3.75
-        dd Rich maple glaze topped with crispy applewood bacon
-
-        dt Boston Cream — $3.50
-        dd Bavarian cream filling, dark chocolate ganache topping
-
-        dt Blueberry Cake — $3.25
-        dd Dense cake donut bursting with fresh blueberries
-
-        dt Cinnamon Sugar Twist — $2.75
-        dd Hand-twisted and tossed in cinnamon sugar
-
-        dt Strawberry Frosted — $3.00
-        dd Vanilla donut with strawberry glaze and rainbow sprinkles
-
-        dt Chocolate Old Fashioned — $3.25
-        dd Sour cream donut with rich chocolate glaze
-
-        dt Lemon Poppy Seed — $3.50
-        dd Bright lemon glaze with poppy seed crunch
-
-        dt Dulce de Leche — $3.75
-        dd Caramel cream filled, drizzled with dulce de leche
-
-        dt PB & J — $3.75
-        dd Peanut butter glaze with raspberry jam filling
-
-    section
-      h2 Donut Holes
-      p Mix and match glazed, chocolate, or cinnamon sugar.
-
-      dl
-        dt Half Dozen
-        dd $4.50
-
-        dt Dozen
-        dd $7.99
-
-    section
-      h2 Coffee
-      p Locally roasted beans, brewed fresh.
-
-      table.coffee-menu
-        caption Coffee prices by size
-        thead
-          tr
-            th(scope='col') Drink
-            th(scope='col') Small
-            th(scope='col') Medium
-            th(scope='col') Large
-        tbody
-          tr
-            th(scope='row') Drip Coffee
-            td $2.25
-            td $2.75
-            td $3.25
-          tr
-            th(scope='row') Cold Brew
-            td $3.50
-            td $4.00
-            td $4.50
-          tr
-            th(scope='row') Espresso
-            td $3.00
-            td —
-            td —
-          tr
-            th(scope='row') Americano
-            td $3.25
-            td $3.75
-            td $4.25
-          tr
-            th(scope='row') Latte
-            td $4.25
-            td $4.75
-            td $5.25
-          tr
-            th(scope='row') Cappuccino
-            td $4.25
-            td $4.75
-            td $5.25
-          tr
-            th(scope='row') Mocha
-            td $4.75
-            td $5.25
-            td $5.75
-          tr
-            th(scope='row') Vanilla Chai Latte
-            td $4.50
-            td $5.00
-            td $5.50
-
-      h3 Coffee Add-Ons
+    nav.menu-categories(aria-label='Menu categories')
       ul
-        li Extra shot — $0.75
-        li Flavored syrup — $0.50
-        li Oat, almond, or soy milk — $0.60
-        li Whipped cream — $0.50
-        li Cold foam — $0.75
+        li
+          a(href='/menu?category=donuts', aria-current=category === 'donuts' ? 'page' : null) Donuts
+        li
+          a(href='/menu?category=drinks', aria-current=category === 'drinks' ? 'page' : null) Drinks
+        li
+          a(href='/menu?category=breakfast', aria-current=category === 'breakfast' ? 'page' : null) Breakfast
 
-    section
-      h2 Other Drinks
-      ul
-        li Fresh Squeezed OJ — $3.50
-        li Hot Chocolate — $3.75
-        li Iced Tea (Sweet or Unsweet) — $2.50
-        li Lemonade — $2.75
-        li Milk (Whole, Chocolate, or Strawberry) — $2.00
-        li Apple Cider (Seasonal) — $3.50
+    if category === 'donuts'
+      section
+        h2 Signature Donuts
+        p Handcrafted fresh every morning
 
-    section
-      h2 Breakfast Bites
-      ul
-        li Egg & Cheese Croissant — $5.50
-        li Bacon Breakfast Sandwich — $6.25
-        li Avocado Toast — $5.75
-        li Yogurt Parfait — $4.50
-    
+        dl.signature-donuts
+          dt Classic Glazed — $2.50
+          dd Our legendary original – light, fluffy, and perfectly glazed
+
+          dt Maple Bacon Bar — $3.75
+          dd Rich maple glaze topped with crispy applewood bacon
+
+          dt Boston Cream — $3.50
+          dd Bavarian cream filling, dark chocolate ganache topping
+
+          dt Blueberry Cake — $3.25
+          dd Dense cake donut bursting with fresh blueberries
+
+          dt Cinnamon Sugar Twist — $2.75
+          dd Hand-twisted and tossed in cinnamon sugar
+
+          dt Strawberry Frosted — $3.00
+          dd Vanilla donut with strawberry glaze and rainbow sprinkles
+
+          dt Chocolate Old Fashioned — $3.25
+          dd Sour cream donut with rich chocolate glaze
+
+          dt Lemon Poppy Seed — $3.50
+          dd Bright lemon glaze with poppy seed crunch
+
+          dt Dulce de Leche — $3.75
+          dd Caramel cream filled, drizzled with dulce de leche
+
+          dt PB & J — $3.75
+          dd Peanut butter glaze with raspberry jam filling
+
+      section
+        h2 Donut Holes
+        p Mix and match glazed, chocolate, or cinnamon sugar.
+
+        dl
+          dt Half Dozen
+          dd $4.50
+
+          dt Dozen
+          dd $7.99
+
+    if category === 'drinks'
+      section
+        h2 Coffee
+        p Locally roasted beans, brewed fresh.
+
+        table.coffee-menu
+          caption Coffee prices by size
+          thead
+            tr
+              th(scope='col') Drink
+              th(scope='col') Small
+              th(scope='col') Medium
+              th(scope='col') Large
+          tbody
+            tr
+              th(scope='row') Drip Coffee
+              td $2.25
+              td $2.75
+              td $3.25
+            tr
+              th(scope='row') Cold Brew
+              td $3.50
+              td $4.00
+              td $4.50
+            tr
+              th(scope='row') Espresso
+              td $3.00
+              td —
+              td —
+            tr
+              th(scope='row') Americano
+              td $3.25
+              td $3.75
+              td $4.25
+            tr
+              th(scope='row') Latte
+              td $4.25
+              td $4.75
+              td $5.25
+            tr
+              th(scope='row') Cappuccino
+              td $4.25
+              td $4.75
+              td $5.25
+            tr
+              th(scope='row') Mocha
+              td $4.75
+              td $5.25
+              td $5.75
+            tr
+              th(scope='row') Vanilla Chai Latte
+              td $4.50
+              td $5.00
+              td $5.50
+
+        h3 Coffee Add-Ons
+        ul
+          li Extra shot — $0.75
+          li Flavored syrup — $0.50
+          li Oat, almond, or soy milk — $0.60
+          li Whipped cream — $0.50
+          li Cold foam — $0.75
+
+      section
+        h2 Other Drinks
+        ul
+          li Fresh Squeezed OJ — $3.50
+          li Hot Chocolate — $3.75
+          li Iced Tea (Sweet or Unsweet) — $2.50
+          li Lemonade — $2.75
+          li Milk (Whole, Chocolate, or Strawberry) — $2.00
+          li Apple Cider (Seasonal) — $3.50
+
+    if category === 'breakfast'
+      section
+        h2 Breakfast Bites
+        ul
+          li Egg & Cheese Croissant — $5.50
+          li Bacon Breakfast Sandwich — $6.25
+          li Avocado Toast — $5.75
+          li Yogurt Parfait — $4.50
+
     section
       h2 Order online
       ul.order-links

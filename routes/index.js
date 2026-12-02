@@ -10,11 +10,19 @@ router.get('/', function (req, res, next) {
   }
 });
 
-/* Get menu page. */
+/* Show the selected menu category. Default to donuts. */
 router.get('/menu', function (req, res) {
-  res.render('menu', { title: 'Menu | Downtown Donuts' });
-});
+  const categories = ['donuts', 'drinks', 'breakfast'];
+  const requestedCategory = req.query.category;
+  const category = categories.includes(requestedCategory)
+    ? requestedCategory
+    : 'donuts';
 
+  res.render('menu', {
+    title: 'Menu | Downtown Donuts',
+    category: category
+  });
+});
 /* Get about page. */
 router.get('/about', function (req, res) {
   res.render('about', { title: 'About Us | Downtown Donuts' });
