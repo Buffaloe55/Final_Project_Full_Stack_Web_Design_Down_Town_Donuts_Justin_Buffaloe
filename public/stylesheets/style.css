@@ -298,3 +298,10 @@ main {
   outline: 2px solid var(--dark-green);
   outline-offset: 2px;
 }
+
+header nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-color: var(--saffron);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.3rem;
+}

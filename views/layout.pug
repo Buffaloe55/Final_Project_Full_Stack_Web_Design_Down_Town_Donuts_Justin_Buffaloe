@@ -10,14 +10,14 @@ html(lang='en')
       nav(aria-label='Main navigation')
         ul
           li
-            a(href='/') Home
+            a(href='/', aria-current=currentPath === '/' ? 'page' : null) Home
           li
-            a(href='/menu') Menu
+            a(href='/menu', aria-current=currentPath === '/menu' ? 'page' : null) Menu
           li
-            a(href='/about') About Us
+            a(href='/about', aria-current=currentPath === '/about' ? 'page' : null) About Us
           li
-            a(href='/comments') Customer Comments
-
+            a(href='/comments', aria-current=currentPath === '/comments' ? 'page' : null) Customer Comments
+            
     block content
 
     footer.site-footer
