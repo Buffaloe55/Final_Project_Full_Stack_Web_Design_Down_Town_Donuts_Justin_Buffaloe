@@ -1,8 +1,83 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400&display=swap');
+
+:root {
+  --dark-green: #10291d;
+  --saffron: #f7c64a;
+  --seasalt: #f7f7f7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
 body {
-  padding: 50px;
-  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+  margin: 0;
+  background-color: var(--seasalt);
+  color: #000;
+  font-family: "Montserrat", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 400;
+  line-height: 1.25;
 }
 
 a {
-  color: #00B7FF;
+  color: var(--dark-green);
+}
+
+/* Shared navigation */
+header {
+  background-color: var(--dark-green);
+  border-bottom: 3px solid var(--saffron);
+}
+
+header nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: 0.5rem 1rem;
+  list-style: none;
+}
+
+header nav a {
+  display: block;
+  padding: 0.65rem 0.5rem;
+  color: var(--seasalt);
+  text-decoration: none;
+}
+
+header nav a:hover,
+header nav a:focus-visible {
+  text-decoration: underline;
+  text-decoration-color: var(--saffron);
+  text-underline-offset: 0.3rem;
+}
+
+header nav a:focus-visible {
+  outline: 2px solid var(--saffron);
+  outline-offset: 2px;
+}
+
+/* Keep page content readable on phones and larger screens. */
+main {
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+@media (min-width: 48rem) {
+  header nav ul {
+    padding-inline: 2rem;
+  }
+
+  main {
+    padding: 2rem;
+  }
 }
