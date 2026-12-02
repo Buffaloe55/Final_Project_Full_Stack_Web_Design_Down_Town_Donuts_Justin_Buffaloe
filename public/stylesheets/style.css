@@ -305,3 +305,15 @@ header nav a[aria-current="page"] {
   text-decoration-thickness: 3px;
   text-underline-offset: 0.3rem;
 }
+
+.about-page p {
+  max-width: 65ch;
+}
+
+.about-page section + section {
+  margin-top: 2rem;
+}
+
+.about-page h2 {
+  color: var(--dark-green);
+}
