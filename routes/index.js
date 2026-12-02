@@ -9,6 +9,10 @@ router.get('/', function (req, res, next) {
     next(error);
   }
 });
+/* Get menu page*/
+router.get('/menu', function (req, res) {
+  res.render('menu', { title: 'Menu | Downtown Donuts' });
+});
 
 router.post('/create', function (req, res, next) {
     const { task } = req.body;
