@@ -88,6 +88,32 @@ If you see `ECONNREFUSED` on port `3306`, check that MariaDB is running. If the 
 
 I tested a lost connection by switching Chrome to Offline before submitting a comment. The page kept my name and comment, showed a connection message, and enabled the Post comment button again. After I restored the connection, I could submit the same draft successfully.
 
+# Design Decisions
+
+## 1.Menu categories. 
+The original menu took too much scrolling on a phone. I split it into Donuts, Drinks, and Breakfast so someone looking for a latte can go straight to Drinks. Ordering and catering are available at the bottom of every category.
+## 2. Menu dividers. 
+When I first looked at the donut list, the items blended together. I used the shop’s saffron color under section headings and thinner green lines between individual donuts. This keeps each donut’s name, price, and description together and makes the next item easier to spot.
+## 3. Ordering links. 
+The client wanted customers to be able to find the menu and order online. I put “View our menu” near the top of the homepage and placed the Uber Eats, DoorDash, and Grubhub links on the menu page so visitors can see the options before choosing an ordering service.
+## 4. Character counters. 
+I placed a counter below each comment field so visitors can see how much room they have left. I checked that the counters updated when I pasted text and when I pressed Backspace.
+I checked the layout at 375 × 824 and 768 × 824 and used Tab and Enter to navigate the site. The active page keeps its saffron underline while the focus outline follows the keyboard.
+
+# Edge Cases
+
+## - Lost connection
+ I switched Chrome to Offline with the comments page already open and tried posting a comment. The page kept my name and comment, showed a connection message, and enabled the button again. After I restored the connection, I could submit the same draft.
+
+## - Whitespace-only input
+ I tested both fields with spaces. The browser showed a popup beside the field that needed a correction. Express also trims both values and rejects the submission if either one is empty.
+
+## - Long input
+The form limits names to 60 characters and comments to 500. When I pasted text one character over each limit, the field stopped at the limit and the counter showed how many characters it accepted. Express also checks the lengths before inserting into MariaDB, so a 10,000-character comment sent directly to the server gets rejected.
+
+## - Rapid double-click
+ As soon as I submitted a valid comment, the button grayed out and displayed “Posting…”. This prevented a second click while the request was in progress.
+ 
 ## Citations
 
 - I built the site from the [CS208 full-stack starter project](https://github.com/shanep/CS208-full-stack).
