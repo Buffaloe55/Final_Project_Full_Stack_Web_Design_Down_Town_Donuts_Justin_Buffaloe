@@ -1,7 +1,9 @@
 # CS208 Full Stack Final Project - Donut Shop Application
 
 Author: Justin Buffaloe
+
 GitHub: https://github.com/Buffaloe55
+
 Term: Spring 2026
 
 # Project Description
@@ -91,57 +93,43 @@ I tested a lost connection by switching Chrome to Offline before submitting a co
 # Design Decisions
 
 ## 1.Menu categories. 
-The original menu took too much scrolling on a phone. I split it into Donuts, Drinks, and Breakfast so someone looking for a latte can go straight to Drinks. Ordering and catering are available at the bottom of every category.
+The original menu for computer and phone/tablet useres was difficult to see all the options on the menu as it took alot of time scrolling if you wanted something at the bottom. I split the menu options into Donuts, Drinks, and Breakfast so someone looking for a latte can go straight to Drinks. Ordering and catering are available at the bottom of every category.
 ## 2. Menu dividers. 
-When I first looked at the donut list, the items blended together. I used the shop’s saffron color under section headings and thinner green lines between individual donuts. This keeps each donut’s name, price, and description together and makes the next item easier to spot.
+When I first looked at the donut list, the items blended together and seemed hard to read on the screen. I used the shop’s saffron color under section headings and thinner green lines between individual donuts. This keeps each donut’s name, price, and description together and makes the next item easier to spot for ease of reading to the user. 
 ## 3. Ordering links. 
-The client wanted customers to be able to find the menu and order online. I put “View our menu” near the top of the homepage and placed the Uber Eats, DoorDash, and Grubhub links on the menu page so visitors can see the options before choosing an ordering service.
+The client wanted customers to be able to find the menu and order online. I put “View our menu” near the top of the homepage and placed the Uber Eats, DoorDash, and Grubhub links on the menu page so visitors can see the options before choosing an ordering service. There are also additional links on the about me page to the comment and menu sections as well. That way it was easy to navigate between sections on the website in mutliple ways. It also gives a clear path for the user to follow to complete tasks. 
 ## 4. Character counters. 
 I placed a counter below each comment field so visitors can see how much room they have left. I checked that the counters updated when I pasted text and when I pressed Backspace.
-I checked the layout at 375 × 824 and 768 × 824 and used Tab and Enter to navigate the site. The active page keeps its saffron underline while the focus outline follows the keyboard.
+I checked the layout at 375 × 824 and 768 × 824 and used Tab and Enter to navigate the site. The active page keeps its saffron underline while the focus outline follows the keyboard. This makes it easier for the user to see the focus on the site as well as know how much room they have let on the name and comments text field. 
 
 # Edge Cases
 
 ## - Lost connection
- I switched Chrome to Offline with the comments page already open and tried posting a comment. The page kept my name and comment, showed a connection message, and enabled the button again. After I restored the connection, I could submit the same draft.
+ I switched Chrome to Offline with the comments page already open and tried posting a comment. The page kept my name and comment, showed a connection message, and enabled the button again. After I restored the connection, I could submit the same draft. This makes it so the customer once will know if they lost connection while still on the sites comment page and keep and reameber what they wrote so once they regain connection they will be able to resubmit those comments. 
 
 ## - Whitespace-only input
- I tested both fields with spaces. The browser showed a popup beside the field that needed a correction. Express also trims both values and rejects the submission if either one is empty.
+ I tested both fields with spaces. The browser showed a popup beside the field that needed a correction one at a time. Express also trims both values and rejects the submission if either one is empty solving the white space problem and having empty fields.
 
 ## - Long input
-The form limits names to 60 characters and comments to 500. When I pasted text one character over each limit, the field stopped at the limit and the counter showed how many characters it accepted. Express also checks the lengths before inserting into MariaDB, so a 10,000-character comment sent directly to the server gets rejected.
+The form limits names to 60 characters and comments to 500. When I pasted text one character over each limit, the field stopped at the limit and didn't allow any more characters. The counter also showed how many characters it accepted and that it was at the limit. Express also checks the lengths before inserting into MariaDB in case you try to do it from the terminal. So a 10,000-character comment sent directly to the server gets rejected.
 
 ## - Rapid double-click
- As soon as I submitted a valid comment, the button grayed out and displayed “Posting…”. This prevented a second click while the request was in progress.
- 
-## Citations
+ I encoded a visal for the user that once a valid comment submision was entered, it would grey out the submision button and have the button display pending. Once te submsision goes through it would allow the user to enter another valid comment and submit again if desired. This makes it so a user can't hit the submission button twice.
 
+ # Challenges & Learnings 
+
+## Posting and pagination broke after a route change
+When I added a second page for older comments, the link didn’t show up. I checked MariaDB and found 12 comments, so I knew I had enough for two pages. Then I found that I had two routes for displaying comments and had accidentally removed the route for saving them. I fixed it by keeping the GET route that shows ten comments at a time and restoring the POST route that saves a new comment. That helped me understand how opening the page and submitting the form use the same URL for two different jobs.After I fixed the routes, page 1 showed the ten newest comments and an Older comments link. Clicking it took me to page 2, where I could see the remaining two comments and use Newer comments to go back.
+
+## One extra space broke the shared header
+After I added the logo on layout.pug,none of the pages would load. Refreshing the browser gave me the same error. The terminal showed that Express was listening and MariaDB was connected, but Pug flagged block content in views/layout.pug. The extra space was actually on the earlier header.header-bar line. I lined up those two lines under body, saved the file, and the pages loaded again. I learned to check the surrounding indentation as well as the line named in the error. I made this mistake a few more times throughout the project so I was glad I figured it out so soon so I could easily ideintify it and fix it later on. 
+
+# Note on Git History
+I noticed that even though I had worked on this project for three days it marks it saying its only been two. I found out that this is because it displays the posts in UTC not MST. So Alot of my posts for December 1 appear as posts on December 2. However if you look at the post history diplayed in MST through consol commands it shows post from December 1 to December 3. 
+
+## Citations
 - I built the site from the [CS208 full-stack starter project](https://github.com/shanep/CS208-full-stack).
 - I used the [Downtown Donuts menu PDF](https://drive.google.com/file/d/1jTjCmbYnXWsNfXMyQvC0fCWL-aP7iol0/view?usp=sharing) for menu items, prices, descriptions, and shop hours.
 - I used the client brief in the [project specification](https://docs.google.com/document/d/1Kz6n5QtJB0qXauQiIrzcNN4mHteI3HoXD95cjYDJjgo/edit?usp=sharing) for the shop’s history and online ordering requirements.
-- I used ChatGPT for help building the Express routes and Pug templates, troubleshooting errors, and testing the comments form.
-
-## Edge Cases
-
-- **Lost connection:** I switched Chrome to Offline before posting a comment. The page showed a connection message, kept my name and comment in the form, and enabled the Post comment button again. After switching back online, I could submit the same draft.
-- **Whitespace-only input:** I tested both fields with spaces. The form showed a popup beside the field that needed a correction. The server also trims both values and rejects the submission if either one is empty.
-- **Long input:** The form limits names to 60 characters and comments to 500. When I pasted text one character over each limit, the field stopped at the limit and the counter showed how many characters it accepted. The server also checks both lengths before saving.
-- **Rapid double-click:** When I clicked Post comment, the button immediately grayed out and displayed “Posting…”. That prevented a second click while the first submission was in progress.
-
-the pagination bug as an example. You had 12 comments in MariaDB, but Older comments was missing because Express reached the first GET /comments handler before the pagination handler.
-
-README design decisions: the subtle green lines separate individual donuts, while the saffron lines mark a new menu category.
-
-## Design Decisions
-
-1. I used saffron lines under the menu categories and thinner green lines between individual donuts. When I first looked at the menu, the items blended together making it hard to read. The dividers made it easier to scan while keeping each donut’s name, price, and description together.
-
-2. I added a “View our menu” link near the top of the homepage and put the ordering links on the menu page. This gives customers a path from browsing the shop to choosing an item and placing an order.
-
-3. I placed a live character counter below each comment field. Visitors can see how much room they have left before they submit. I tested this by pasting text over the limit and checking that the counter updated when I pressed Backspace.
-
- I split the menu into three categories because the original page took too much scrolling. Customers can jump straight to drinks or breakfast and still reach ordering and catering from any category.
-
- ## Git History
-
-I started this project on December 1, 2026, and continued working on it on December 2 (Boise time). My Codespace recorded commit timestamps in UTC, seven hours ahead of Boise in December. That’s why some of my December 1 evening commits appear under December 2 when viewed in UTC.
+- I used Google Fonts for the shop name and the main site text. Italianno https://fonts.google.com/specimen/Italianno and Montserrat https://fonts.google.com/specimen/Montserrat
+- I used ChatGPT for help building the Express routes and Pug templates, troubleshooting errors, and testing the comments form. https://chatgpt.com/
