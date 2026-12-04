@@ -1,15 +1,11 @@
-# CS208 Full Stack Final Project
+# CS208 Full Stack Final Project - Donut Shop Application
 
-## Documentation
+Author: Justin Buffaloe
+GitHub: https://github.com/Buffaloe55
+Term: Spring 2026
 
-- Running the example project is documented [here](docs/example_project.md)
-- An example README is provided [here](docs/README_example.md)
-
-Students must **replace** this README with a README that is specific to your
-project. **IMPORTANT**: If you do not complete the README, your project will not
-be graded, and you will receive a zero. The TA will not guess how to set up,
-configure, and run your project.
-
+# Project Description
+I built a mobile-friendly website for Downtown Donuts, a family-owned donut and coffee shop, as my CS208 full-stack final project. Visitors can browse the menu by category, find the shop’s hours, learn its story, and follow links to online ordering services. They can also post comments and read what other customers have shared. I used Node.js and Express to handle requests, Pug and hand-written CSS to build the pages, and MariaDB to store comments and their timestamps.
 
 ## Setup Instructions
 
